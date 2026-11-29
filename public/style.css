@@ -1259,7 +1259,7 @@
   .rnn-regra-body strong { color: #c060ff; }
 
 
-/* ===================== UPDATE 20 TOMOES + NARUTO ASCENDIDO ===================== */
+/* ===================== UPDATE Shinkyoku + NARUTO ASCENDIDO ===================== */
 .update-banner { width:100%; max-width:720px; margin:14px 0 16px; border:1px solid #3a224a; border-radius:16px; padding:18px; background:radial-gradient(circle at top right, rgba(192,96,255,.18), transparent 40%), linear-gradient(135deg,#09000f,#15001f 55%,#050008); box-shadow:0 0 28px rgba(150,50,220,.18); color:#e5c8ff; overflow:hidden; position:relative; }
 .update-banner::before { content:''; position:absolute; inset:0; background:linear-gradient(90deg, transparent, rgba(255,255,255,.045), transparent); transform:translateX(-100%); animation:bannerSweep 5s infinite; }
 @keyframes bannerSweep { 0%,55%{transform:translateX(-100%)} 100%{transform:translateX(100%)} }
