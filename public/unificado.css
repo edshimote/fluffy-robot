@@ -41,3 +41,309 @@ body:not(.ux-directory)>.tab-nav-wrap{position:sticky;top:79px;margin:12px 0 0 1
 .v5-home-actions a{border:1px solid #edabbb77;border-radius:10px;padding:12px 16px;color:#ffe2e6!important;text-decoration:none!important;font:700 13px/1.4 Arial,sans-serif}
 .v5-home-actions a:hover{background:#ffffff12}
 @media(max-width:640px){.ux-v5-chapter{padding:18px!important}.v5-home-actions a{width:100%}}
+
+/* Arquivos Uchiha — interface editorial compartilhada */
+:root {
+  --archive-ink: #100f13;
+  --archive-surface: #19171d;
+  --archive-line: #373039;
+  --archive-paper: #f6eee9;
+  --archive-muted: #c0b6be;
+  --archive-accent: #ff7889;
+  --archive-width: min(1260px, calc(100% - clamp(32px, 7vw, 112px)));
+}
+
+html {
+  background: var(--archive-ink) !important;
+  scroll-padding-top: 112px;
+}
+
+body {
+  background: var(--archive-ink) !important;
+}
+
+.ux-topbar, body > header:has(> .nav) {
+  background: #100f13f5;
+  border-bottom: 1px solid var(--archive-line);
+}
+
+.ux-top-inner, body > header > .nav {
+  width: var(--archive-width);
+  max-width: none;
+  min-height: 72px;
+  padding: 0;
+  gap: clamp(12px, 2vw, 28px);
+}
+
+.ux-brand, .nav .brand {
+  color: var(--archive-paper);
+  font: 800 14px/1.3 Manrope, sans-serif;
+  letter-spacing: .13em;
+  white-space: nowrap;
+}
+
+.ux-monogram {
+  background: #9b273e;
+  border-radius: 6px;
+  box-shadow: none;
+}
+
+.ux-navlinks, .nav .navlinks {
+  gap: clamp(10px, 1.45vw, 22px);
+}
+
+.ux-navlinks a, .nav .navlinks a {
+  color: var(--archive-muted);
+  font-size: .875rem;
+  white-space: nowrap;
+}
+
+.ux-navlinks a:hover, .nav .navlinks a:hover {
+  color: var(--archive-accent);
+}
+
+.ux-cta, .nav > .btn {
+  min-height: 40px;
+  flex: none;
+  font-size: .875rem;
+}
+
+body:has(.heroart) main > .wrap {
+  width: var(--archive-width);
+  max-width: none;
+  padding-inline: 0;
+}
+
+main > .hero:has(.heroart) {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: clamp(28px, 5vw, 76px);
+  min-height: 0;
+  position: relative;
+  padding-block: clamp(58px, 8vw, 114px);
+  isolation: isolate;
+}
+
+main > .hero:has(.heroart)::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc((100% - 100vw) / 2 + 10px);
+  background: radial-gradient(ellipse at 80% 35%, #501e2a70, transparent 66%);
+  pointer-events: none;
+}
+
+.hero:has(.heroart) .ux-home-light {
+  position: static;
+  grid-column: 1 / -1;
+  width: fit-content;
+  margin-bottom: -12px;
+}
+
+.hero:has(.heroart) h1 {
+  color: var(--archive-paper);
+  font: 500 clamp(3.1rem, 6vw, 6rem)/.98 Georgia, serif;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+
+.hero:has(.heroart) h1 em {
+  color: var(--archive-accent);
+}
+
+.hero:has(.heroart) p {
+  max-width: 47ch;
+  color: var(--archive-muted);
+  line-height: 1.75;
+}
+
+.hero:has(.heroart) .heroart {
+  transform: none;
+  min-height: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.heroart .portrait {
+  display: block;
+  min-height: 0;
+  aspect-ratio: 1.38;
+  border-radius: 5px;
+  border-color: #ffffff36;
+  background: #282029;
+}
+
+.heroart .portrait img {
+  display: block;
+  object-position: center 35%;
+  filter: saturate(.86);
+  transition: transform .25s ease, filter .25s ease;
+}
+
+.heroart .portrait:hover img, .heroart .portrait:focus-visible img {
+  transform: scale(1.045);
+  filter: saturate(1);
+}
+
+.heroart .portrait b {
+  left: clamp(8px, 1vw, 16px);
+  right: 6px;
+  font-size: clamp(.76rem, 1.2vw, 1rem);
+  line-height: 1.2;
+}
+
+body:has(.heroart) main > .section {
+  padding-block: clamp(34px, 5vw, 72px);
+  border-top: 1px solid var(--archive-line);
+}
+
+body:has(.heroart) .sectionhead h2, .archive-hero h1, .ux-story-chapter h2 {
+  font-family: Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -.04em;
+  color: var(--archive-paper);
+}
+
+body:has(.heroart) .sectionhead h2 {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 1.08;
+}
+
+#explorar .grid {
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--archive-line);
+  border-radius: 8px;
+  background: var(--archive-line);
+}
+
+#explorar .tile {
+  min-width: 0;
+  padding: clamp(18px, 2.5vw, 32px);
+  border: 0;
+  border-radius: 0;
+  background: var(--archive-surface);
+}
+
+#explorar .tile:hover, #explorar .tile:focus-visible {
+  transform: none;
+  background: #30202a;
+}
+
+#explorar .tile:focus-visible {
+  outline-offset: -4px;
+}
+
+#explorar .ux-featured-tile {
+  grid-column: 1 / -1;
+  background: linear-gradient(110deg, #3d1e29, var(--archive-surface));
+}
+
+#explorar .tile p, .panel .ux-path-content, .panel .ux-growth-card p,
+.ux-story-chapter > p {
+  color: var(--archive-muted);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.panel {
+  border-radius: 9px !important;
+  background: var(--archive-surface) !important;
+  box-shadow: none !important;
+}
+
+.panel .section-title {
+  font-family: Manrope, sans-serif;
+}
+
+.archive-hero, .ux-story-chapter {
+  border-color: var(--archive-line);
+}
+
+.archive-shell {
+  width: var(--archive-width);
+}
+
+.jump a, .tab-nav-wrap button, .tab-nav-wrap a {
+  min-height: 36px;
+}
+
+@media (max-width: 1180px) {
+  .ux-top-inner, body > header > .nav {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    min-height: 0;
+    gap: 0 12px;
+    padding-top: 9px;
+  }
+
+  .ux-navlinks, .nav .navlinks {
+    display: flex;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    max-width: 100%;
+    padding: 7px 3px;
+    scrollbar-width: thin;
+    scrollbar-color: #6a4e5a transparent;
+  }
+
+  .ux-navlinks a, .nav .navlinks a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+  }
+
+  body:not(.ux-directory) > .tab-nav-wrap {
+    top: 98px;
+  }
+}
+
+@media (max-width: 740px) {
+  main > .hero:has(.heroart) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero:has(.heroart) h1 {
+    font-size: clamp(2.65rem, 9vw, 4.5rem);
+  }
+
+  .hero:has(.heroart) .ux-home-light {
+    margin-bottom: 0;
+  }
+
+  .ux-top-inner, body > header > .nav {
+    width: calc(100% - 28px);
+  }
+
+  .ux-brand, .nav .brand {
+    font-size: .75rem;
+    letter-spacing: .07em;
+  }
+
+  .ux-cta, .nav > .btn {
+    font-size: .75rem;
+    padding: 7px 9px;
+  }
+}
+
+@media (max-width: 360px) {
+  .ux-top-inner, body > header > .nav {
+    width: calc(100% - 20px);
+  }
+
+  .ux-monogram {
+    padding: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .heroart .portrait img, #explorar .tile {
+    transition: none;
+  }
+}
